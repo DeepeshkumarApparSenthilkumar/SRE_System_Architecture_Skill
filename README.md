@@ -1,5 +1,9 @@
 # SRE System Architecture Skill (`SRE_System_Architecture_Skill`)
 
+[![CI](https://github.com/DeepeshkumarApparSenthilkumar/SRE_System_Architecture_Skill/actions/workflows/ci.yml/badge.svg)](https://github.com/DeepeshkumarApparSenthilkumar/SRE_System_Architecture_Skill/actions/workflows/ci.yml)
+[![Agent Skills Standard](https://img.shields.io/badge/Agent%20Skills-agentskills.io-blue)](https://agentskills.io)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 A universal, open-standard **Agent Skills** suite ([agentskills.io](https://agentskills.io) & [`skills.sh`](https://skills.sh)) for **System Design Architecture Review**, **SRE Production Readiness Audits**, and **Live Production Incident Operations**—designed to plug into any codebase and any AI coding agent.
 
 ## Included Skills
@@ -67,6 +71,12 @@ Copy any folder inside `skills/` (`system-design-architect`, `sre-readiness-audi
 - **Blameless Postmortem:**
   > Use `sre-incident-ops` to generate a validated blameless postmortem from this outage timeline and error-budget impact.
 
+## Example Outputs
+
+- [Sample System Design Architecture Review](docs/examples/sample-architecture-review.md) (Mermaid C4 flow, non-blended worst-issue matrix, `file:line` verified findings)
+- [Sample SRE Production Readiness Review (PRR)](docs/examples/sample-sre-prr.md) (Capacity pool math, MWMBR SLO starter, K8s/OTel/Migration audit, GameDay Chaos Matrix)
+- [Sample Blameless Postmortem](docs/examples/sample-postmortem.md) (Generated deterministically by `postmortem_builder.py`)
+
 ## Development & Verification
 
 Run the specification validator and full regression test suite (Python 3.9+, zero dependencies):
@@ -75,3 +85,7 @@ Run the specification validator and full regression test suite (Python 3.9+, zer
 python tests/validate_skills.py
 python -m unittest discover -s tests -v
 ```
+
+## Acknowledgements
+
+- Multi-lens non-blended architecture and "evidence or silence" discipline were inspired by [`JananiShruthi/AI_skills`](https://github.com/JananiShruthi/AI_skills) (`system-design-review`), expanded here with deterministic Python pre-scanners, citation verification, cross-platform secret-safe reading, SARIF/offline HTML exports, and full pre-prod + live-prod SRE skills.
