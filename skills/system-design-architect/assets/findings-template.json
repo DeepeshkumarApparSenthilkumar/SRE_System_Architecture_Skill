@@ -1,0 +1,61 @@
+{
+  "report_title": "System Design Architecture Review",
+  "tool_name": "system-design-architect",
+  "system_name": "example-service",
+  "scope": "Full codebase (critical paths)",
+  "design_doc": "none",
+  "lenses_run": [
+    "Failure and recovery",
+    "Data and concurrency",
+    "Structure",
+    "Security",
+    "Scale and performance",
+    "Operability"
+  ],
+  "skipped": [
+    {
+      "lens": "Conformance",
+      "reason": "No design document provided"
+    }
+  ],
+  "system_brief": "Two-to-three sentence summary of what the system does, stack, and runtime topology.",
+  "mermaid_diagram": "flowchart LR\n  Client[\"Client\"] --> API[\"API Server\"]\n  API --> DB[(\"Primary DB\")]",
+  "findings": [
+    {
+      "id": "FR-1",
+      "lens": "Failure and recovery",
+      "priority": "P1",
+      "label": "Verified Issue",
+      "title": "Short descriptive title of the architectural issue",
+      "where": [
+        {
+          "file": "path/to/file.py",
+          "line_start": 10,
+          "line_end": 22,
+          "symbol": "function_name"
+        }
+      ],
+      "trigger": "Required for FR-* findings: exact failure trigger",
+      "sequence": [
+        "Step 1",
+        "Step 2",
+        "Step 3"
+      ],
+      "what_happens": "Concrete description of the failure or risk.",
+      "current_handling": "What the code currently does (or 'None found').",
+      "impact": "User, data, or operational impact.",
+      "fix": "Specific, minimal engineering fix and where it belongs.",
+      "trade_offs": "Cost or complexity added by the fix.",
+      "searched": "Required for absence claims: search terms and scope",
+      "related": []
+    }
+  ],
+  "strengths": [
+    "Good architectural practice observed (`path/to/file.py:15`)."
+  ],
+  "not_verified": {
+    "areas_no_lens": [],
+    "areas_partial": [],
+    "repo_docs_unused": []
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "report_title": "SRE Production Readiness Review (PRR)",
+  "tool_name": "sre-readiness-audit",
+  "system_name": "example-service",
+  "scope": "Full SRE Production Readiness Audit",
+  "design_doc": "none",
+  "lenses_run": [
+    "SLIs, SLOs and Error Budgets",
+    "Observability and Telemetry",
+    "Kubernetes, Docker and IaC",
+    "Data Stores and Capacity Math",
+    "Delivery, Migrations and Chaos"
+  ],
+  "skipped": [],
+  "system_brief": "Summary of runtime topology, stateful stores, telemetry stack, and deployment pipeline.",
+  "mermaid_diagram": "flowchart LR\n  Ingress --> Service[\"Service Replicas\"]\n  Service --> DB[(\"Primary DB\")]\n  Service --> Telemetry[[\"OTel / Prometheus\"]]",
+  "findings": [
+    {
+      "id": "INF-1",
+      "lens": "Kubernetes, Docker and IaC",
+      "priority": "P0",
+      "label": "Verified Issue",
+      "title": "Single replica Deployment without PodDisruptionBudget drops traffic during node drain",
+      "where": [
+        {
+          "file": "k8s/deployment.yaml",
+          "line_start": 8,
+          "line_end": 12,
+          "symbol": "replicas"
+        }
+      ],
+      "what_happens": "replicas is set to 1 and no PodDisruptionBudget exists, causing full downtime during voluntary cluster upgrades.",
+      "current_handling": "Single pod deployment with no PDB or anti-affinity.",
+      "impact": "100% availability loss during node maintenance or pod eviction.",
+      "fix": "Increase replicas >= 2 (with HPA minReplicas >= 2), add topologySpreadConstraints across zones, and add a PodDisruptionBudget with minAvailable: 1.",
+      "trade_offs": "Doubles baseline compute footprint.",
+      "searched": "PodDisruptionBudget in k8s/",
+      "related": []
+    }
+  ],
+  "strengths": [],
+  "not_verified": {
+    "areas_no_lens": [],
+    "areas_partial": [],
+    "repo_docs_unused": []
+  }
+}

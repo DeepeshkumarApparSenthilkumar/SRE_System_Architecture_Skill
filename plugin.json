@@ -1,0 +1,13 @@
+{
+  "name": "sre-system-architecture-skill",
+  "version": "1.0.0",
+  "description": "Portable Agent Skills suite for end-to-end System Design Architecture Review, SRE Production Readiness Audits, and Live Production Incident Ops.",
+  "repository": "https://github.com/DeepeshkumarApparSenthilkumar/SRE_System_Architecture_Skill",
+  "homepage": "https://github.com/DeepeshkumarApparSenthilkumar/SRE_System_Architecture_Skill",
+  "license": "MIT",
+  "skills": [
+    "skills/system-design-architect",
+    "skills/sre-readiness-audit",
+    "skills/sre-incident-ops"
+  ]
+}

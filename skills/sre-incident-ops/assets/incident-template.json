@@ -1,0 +1,66 @@
+{
+  "incident_id": "INC-2026-001",
+  "title": "Short factual incident title",
+  "severity": "SEV-2",
+  "status": "Resolved",
+  "duration": "42 minutes",
+  "slo_impact": "Consumed 18% of 30-day 99.9% availability error budget",
+  "customer_impact": "Approximately 12% of checkout requests returned HTTP 503 between 14:10 and 14:52 UTC.",
+  "summary": "Two-to-three sentence blameless summary of what happened, why it occurred, and how service was restored.",
+  "root_cause": "Systemic technical root cause grounded in verified logs and code.",
+  "contributing_factors": [
+    "Missing HTTP client timeout on upstream call (`src/client.py:42`).",
+    "Absence of automated canary rollback gate on 5xx spike."
+  ],
+  "five_whys": [
+    "Why did checkout return 503? Worker threads exhausted waiting on payment gateway.",
+    "Why did threads exhaust? Payment client had no read timeout (`src/client.py:42`).",
+    "Why was there no timeout? Shared HTTP helper omitted default timeout.",
+    "Why wasn't it caught pre-release? Integration tests mocked the HTTP client without latency injection.",
+    "Why did recovery take 42m? Alerts paged on pod CPU rather than fast SLO burn."
+  ],
+  "timeline": [
+    {
+      "time": "2026-12-11T14:05:00Z",
+      "event": "Upstream payment provider latency spiked from 120ms to 45s",
+      "source": "External provider status / metrics"
+    },
+    {
+      "time": "2026-12-11T14:10:00Z",
+      "event": "API worker pool saturated; HTTP 503 rate exceeded 5%",
+      "source": "Ingress logs"
+    },
+    {
+      "time": "2026-12-11T14:32:00Z",
+      "event": "On-call identified hung threads and disabled payment feature flag / rolled back",
+      "source": "On-call engineer"
+    },
+    {
+      "time": "2026-12-11T14:52:00Z",
+      "event": "Error rate returned to <0.05%; incident declared resolved",
+      "source": "SLO dashboard"
+    }
+  ],
+  "what_went_well": [
+    "Feature flag allowed fast mitigation without full redeploy."
+  ],
+  "where_we_got_lucky": [
+    "Traffic was off-peak; peak load would have exhausted DB pool as well."
+  ],
+  "action_items": [
+    {
+      "priority": "P0",
+      "type": "Prevent",
+      "title": "Enforce connect=3s, read=10s timeout on all outbound HTTP clients (`src/client.py:42`)",
+      "owner": "@platform-team",
+      "due": "2026-12-18"
+    },
+    {
+      "priority": "P1",
+      "type": "Detect",
+      "title": "Add 1h/5m MWMBR 5xx SLO burn-rate alert",
+      "owner": "@sre-team",
+      "due": "2026-12-22"
+    }
+  ]
+}
